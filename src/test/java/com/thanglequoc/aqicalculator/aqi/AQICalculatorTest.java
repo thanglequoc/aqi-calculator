@@ -5,6 +5,8 @@ import com.thanglequoc.aqicalculator.AQIResult;
 import com.thanglequoc.aqicalculator.Pollutant;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -119,6 +121,26 @@ public class AQICalculatorTest {
      * PM2.5-------------------------------------------
      **/
     
+    @ParameterizedTest
+    @CsvSource({
+            "0.0, 0", "9.0, 50", "9.1, 51", "35.4, 100",
+            "35.5, 101", "55.4, 150", "55.5, 151", "125.4, 200",
+            "125.5, 201", "225.4, 300", "225.5, 301", "325.4, 500",
+            "325.5, -1"
+    })
+    public void should_UseCurrentPM25Breakpoints(double concentration, int expectedAQI) {
+        assertEquals(expectedAQI, calculator.getAQI(Pollutant.PM25, concentration).getAQI());
+    }
+
+    @Test
+    public void should_InterpolateAcrossTheFullHazardousRange() {
+        assertEquals(400, calculator.getAQI(Pollutant.PM25, 275.0).getAQI());
+        assertEquals(389, calculator.getAQI(Pollutant.PM10, 504).getAQI());
+        assertEquals(400, calculator.getAQI(Pollutant.NO2, 1646).getAQI());
+        assertEquals(500, calculator.getAQI(Pollutant.SO2, 1004).getAQI());
+        assertEquals(500, calculator.getAQI(Pollutant.CO, 50400).getAQI());
+    }
+
     @Test
     public void should_ReturnPM25AQI_When_InputConcentration() {
         this.pollutant = Pollutant.PM25;
@@ -129,12 +151,12 @@ public class AQICalculatorTest {
         assertEquals(expectedAQI, result.getAQI());
         
         concentration = 78;
-        expectedAQI = 163;
+        expectedAQI = 167;
         result = this.calculator.getAQI(pollutant, concentration);
         assertEquals(expectedAQI, result.getAQI());
         
         concentration = 12;
-        expectedAQI = 50;
+        expectedAQI = 56;
         result = this.calculator.getAQI(pollutant, concentration);
         assertEquals(expectedAQI, result.getAQI());
     }
@@ -155,12 +177,12 @@ public class AQICalculatorTest {
          * */
         this.pollutant = Pollutant.PM25;
         double[] data = {30.5, 28.8, 29.5, 30, 32.4, 31.1, 28.2, 30.7, 32.8, 32.6, 33.1, 28.5};
-        int expectedAQI = 89;
+        int expectedAQI = 91;
         AQIResult result = this.calculator.getNowCastAQI(pollutant, data);
         assertEquals(expectedAQI, result.getAQI());
         
         double[] data2 = {165, 123, 45, 12, 45, 12, 56, 42, 12, 123, 154, 32};
-        expectedAQI = 185;
+        expectedAQI = 198;
         result = this.calculator.getNowCastAQI(pollutant, data2);
         assertEquals(expectedAQI, result.getAQI());
     }
@@ -174,7 +196,7 @@ public class AQICalculatorTest {
          * 3 hours -> still valid
          **/
         double[] data = {30.5, 12.5, -1, 30, 32.4, 31.1, 28.2, 30.7, 32.8, 32.6, 33.1, 28.5};
-        int expectedAQI = 79;
+        int expectedAQI = 81;
         AQIResult result = this.calculator.getNowCastAQI(pollutant, data);
         assertEquals(expectedAQI, result.getAQI());
     }

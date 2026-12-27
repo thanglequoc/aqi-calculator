@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Update the PM2.5 breakpoints and use a single hazardous interval (AQI 301–500)
+  in the [EPA breakpoint table](https://aqs.epa.gov/aqsweb/documents/codetables/aqi_breakpoints.html).
+  The supported PM2.5 range now ends at 325.4 µg/m³.
+
 ## [1.3.3] - 2026-10-24
 
 Release-engineering republish under the new Maven coordinates. AQI calculation behavior is

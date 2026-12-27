@@ -44,7 +44,7 @@ public class AQIMessageTest {
     
     @Test
     public void should_ReturnGoodAQILevel_When_AQIPM25Is40() {
-        double avgConcentration = 9.6;
+        double avgConcentration = 7.2;
         AQIResult result = calculator.getAQI(Pollutant.PM25, avgConcentration);
 
         assertEquals(AQILevel.GOOD.getLiteral(), result.getCategory());
@@ -127,7 +127,7 @@ public class AQIMessageTest {
     @Test
     public void should_ReturnModerateAQILevel_When_AQIPM25Is85() {
 
-        double avgConcentration = 28.2;
+        double avgConcentration = 27.3;
         AQIResult result = calculator.getAQI(Pollutant.PM25, avgConcentration);
 
         assertEquals(AQILevel.MODERATE.getLiteral(), result.getCategory());
@@ -310,7 +310,7 @@ public class AQIMessageTest {
     @Test
     public void should_ReturnUnhealthyAQILevel_When_AQIPM25Is168() {
 
-        double avgConcentration = 88.4;
+        double avgConcentration = 79.7;
         AQIResult result = calculator.getAQI(Pollutant.PM25, avgConcentration);
 
         assertEquals(AQILevel.UNHEALTHY.getLiteral(), result.getCategory());
@@ -394,7 +394,7 @@ public class AQIMessageTest {
     @Test
     public void should_ReturnVeryUnhealthyAQILevel_When_AQIPM25Is248() {
 
-        double avgConcentration = 197.9;
+        double avgConcentration = 172.9;
         AQIResult result = calculator.getAQI(Pollutant.PM25, avgConcentration);
         
         assertEquals(AQILevel.VERY_UNHEALTHY.getLiteral(), result.getCategory());
@@ -455,7 +455,7 @@ public class AQIMessageTest {
     @Test
     public void should_ReturnHazardousAQILevel_When_AQIPM10Is358() {
 
-        double avgConcentration = 470;
+        double avgConcentration = 476;
         AQIResult result = calculator.getAQI(Pollutant.PM10, avgConcentration);
 
         assertEquals(AQILevel.HAZARDOUS.getLiteral(), result.getCategory());
@@ -468,7 +468,7 @@ public class AQIMessageTest {
     @Test
     public void should_ReturnHazardousAQILevel_When_AQIPM25Is399() {
 
-        double avgConcentration = 349.3;
+        double avgConcentration = 274.7;
         AQIResult result = calculator.getAQI(Pollutant.PM25, avgConcentration);
 
         assertEquals(AQILevel.HAZARDOUS.getLiteral(), result.getCategory());
@@ -494,7 +494,7 @@ public class AQIMessageTest {
     @Test
     public void should_ReturnHazardousAQILevel_When_AQINO2Is500() {
 
-        double avgConcentration = 2044;
+        double avgConcentration = 2049;
         AQIResult result = calculator.getAQI(Pollutant.NO2, avgConcentration);
         
         assertEquals(AQILevel.HAZARDOUS.getLiteral(), result.getCategory());

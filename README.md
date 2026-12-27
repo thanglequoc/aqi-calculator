@@ -278,9 +278,11 @@ See the document of [AQI Calculator Spring Boot repo](https://github.com/thangle
 
 # AQI Calculation Tutorial
 ## US EPA AQI Breakpoint
-<img src="https://image.ibb.co/gvrFc5/2017_07_20_15_22_21.png" alt="2017_07_20_15_22_21" border="0">
-
-###### Image from Wikipedia
+See the [US EPA AQS breakpoint table](https://aqs.epa.gov/aqsweb/documents/codetables/aqi_breakpoints.html).
+The calculator covers AQI 0–500. For 24-hour PM2.5, supply concentrations in µg/m³
+truncated to one decimal place. For example, 9.0 gives AQI 50 and 9.1 gives AQI 51.
+The highest supported PM2.5 concentration is 325.4. Values outside the table
+return an AQI of `-1`. This calculator does not extrapolate beyond 500.
 
 ## Calculation Formula
 
